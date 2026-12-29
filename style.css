@@ -1,0 +1,441 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+:root {
+  --bg: #050507;
+  --text: #f5f3f0;
+  --muted: #d6d1cb;
+  --accent: #f3e8ff;
+  --error: #ff8fa3;
+  --panel-bg: linear-gradient(135deg, #3b0764 0%, #6b21a8 48%, #4c1d95 100%);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Themes plein ecran sans contour */
+[data-theme="violet-full"] {
+  --accent: #f3e8ff;
+  --panel-bg: linear-gradient(135deg, #3b0764 0%, #6b21a8 48%, #4c1d95 100%);
+}
+
+[data-theme="cherry-full"] {
+  --accent: #ffe4e6;
+  --panel-bg: linear-gradient(135deg, #4c0519 0%, #9f1239 50%, #be123c 100%);
+}
+
+/* Bandes verticales rose et blanc, epaisseur ~1 cm (Personne 2) */
+[data-theme="pink-stripes-full"] {
+  --text: #2a121c;
+  --muted: #4a2232;
+  --accent: #9d174d;
+  --panel-bg: repeating-linear-gradient(
+    90deg,
+    #f472b6 0 1cm,
+    #ffffff 1cm 2cm
+  );
+}
+
+[data-theme="sky-sun-full"] {
+  --accent: #fef9c3;
+  --panel-bg: linear-gradient(135deg, #0c4a6e 0%, #0284c7 52%, #38bdf8 100%);
+}
+
+[data-theme="emerald-full"] {
+  --accent: #d1fae5;
+  --panel-bg: linear-gradient(135deg, #022c22 0%, #047857 50%, #065f46 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--panel-bg);
+  background-size: 240% 240%;
+  opacity: 0.32;
+  transition: background 0.9s ease, opacity 0.9s ease;
+  animation: fullShift 14s ease-in-out infinite alternate;
+}
+
+@keyframes fullShift {
+  0% { background-position: 0% 20%; }
+  50% { background-position: 100% 60%; }
+  100% { background-position: 20% 100%; }
+}
+
+
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.08);
+  z-index: 30;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #ffffff);
+  transition: width 0.14s linear, background 0.6s ease;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+}
+
+.panel {
+  position: relative;
+  min-height: 100vh;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 3rem);
+  background: var(--panel-bg);
+  overflow: hidden;
+}
+
+.panel:not([data-theme="pink-stripes-full"]) {
+  background-size: 220% 220%;
+  animation: panelFlow 16s ease-in-out infinite alternate;
+}
+
+@keyframes panelFlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+@keyframes obliqueStripeDrift {
+  0% { background-position: 0 0; }
+  100% { background-position: 336px 0; }
+}
+
+.panel:not([data-theme="pink-stripes-full"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.02) 48%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  background-size: 240% 240%;
+  animation: surfaceSweep 10s ease-in-out infinite alternate;
+}
+
+@keyframes surfaceSweep {
+  0% { background-position: 0% 50%; opacity: 0.65; }
+  100% { background-position: 100% 50%; opacity: 1; }
+}
+
+/* Soleil agrandi couvrant davantage l'angle haut-gauche sur Personne 3 */
+.panel[data-theme="sky-sun-full"]::after {
+  content: "";
+  position: absolute;
+  top: -22%;
+  left: -18%;
+  width: min(92vw, 860px);
+  height: min(92vw, 860px);
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(254, 240, 138, 0.72) 0%,
+    rgba(250, 204, 21, 0.36) 44%,
+    rgba(250, 204, 21, 0) 76%
+  );
+  filter: blur(34px);
+  animation: sunDrift 8s ease-in-out infinite alternate;
+}
+
+@keyframes sunDrift {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.9; }
+  100% { transform: translate(32px, 24px) scale(1.1); opacity: 1; }
+}
+
+/* Couche dense des cerises flottantes alignees obliquement (Personne 1) */
+.cherry-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Bouton retour en haut a gauche, visible uniquement sur le message prive */
+.btn-back {
+  display: none;
+  position: fixed;
+  top: clamp(1rem, 3vw, 1.75rem);
+  left: clamp(1rem, 3vw, 1.75rem);
+  z-index: 25;
+  padding: 0.65rem 1.15rem;
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--text);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.panel.is-unlocked .btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+[data-theme="pink-stripes-full"] .btn-back {
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.btn-back:hover,
+.btn-back:focus-visible {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(-3px);
+}
+
+.cherry-item {
+  --cherry-scale: 1;
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  opacity: 0.34;
+  transform: translateY(0px) rotate(-28deg) scale(var(--cherry-scale));
+  animation: cherryFloat 7s ease-in-out infinite;
+}
+
+@keyframes cherryFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-28deg) scale(var(--cherry-scale));
+  }
+  50% {
+    transform: translateY(-14px) rotate(-24deg) scale(var(--cherry-scale));
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 780px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: gentleFloat 6.5s ease-in-out infinite 0.9s;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: clamp(2.5rem, 6.5vw, 4.6rem);
+  line-height: 1.05;
+  margin-bottom: 1.1rem;
+}
+
+.accent {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.lead {
+  font-size: clamp(1.02rem, 2vw, 1.24rem);
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+.message {
+  font-size: clamp(1.06rem, 2.1vw, 1.32rem);
+  color: var(--text);
+  max-width: 65ch;
+  white-space: pre-line;
+}
+
+.scroll-hint {
+  margin-top: 3.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+  animation: floatHint 3.2s ease-in-out infinite;
+}
+
+@keyframes floatHint {
+  0%, 100% { transform: translateY(0px); opacity: 0.7; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+.scroll-hint::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.signature {
+  margin-top: 2rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* Blocs et champs directement poses sur l'arriere-plan, sans contour ni ombre */
+.glass-box {
+  margin-top: 1.75rem;
+  background: transparent;
+  padding: 0;
+}
+
+.pass-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 420px;
+}
+
+.pass-input {
+  width: 100%;
+  padding: 0.95rem 1.15rem;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  animation: inputFloat 6s ease-in-out infinite;
+  transition: background 0.25s ease;
+}
+
+[data-theme="pink-stripes-full"] .pass-input {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+@keyframes inputFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+.pass-input::placeholder {
+  color: currentColor;
+  opacity: 0.65;
+}
+
+.pass-input:focus {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.error-msg {
+  min-height: 1.15rem;
+  font-size: 0.88rem;
+  color: var(--error);
+}
+
+/* Boutons flottants transparents sans contour ni ombre */
+.btn-ghost {
+  align-self: flex-start;
+  padding: 0.92rem 1.65rem;
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--text);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  animation: btnFloat 5s ease-in-out infinite;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+[data-theme="pink-stripes-full"] .btn-ghost {
+  background: rgba(255, 255, 255, 0.86);
+}
+
+@keyframes btnFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-8px);
+}
+
+.secret-view {
+  display: none;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: fadeInFloat 0.65s ease forwards;
+}
+
+.secret-view.open {
+  display: flex;
+}
+
+.lock-view.hidden {
+  display: none;
+}
+
+@keyframes fadeInFloat {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.secret-actions {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.secret-actions .btn-ghost:nth-child(2) {
+  animation-delay: 1.2s;
+}
